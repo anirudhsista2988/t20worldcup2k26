@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T20 World Cup 2026 | Champions India</title>
+
+<style>
+:root {
+    --primary: #00d2ff;
+    --secondary: #3a7bd5;
+    --accent: #ffcc00;
+    --bg-dark: #060c21;
+    --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-dark);
+    color: white;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* HEADER & HERO */
+header {
+    background: linear-gradient(135deg, #0033cc, #00d2ff);
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background: rgba(17, 17, 17, 0.95);
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav a, nav button {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+nav a:hover, nav button:hover {
+    color: var(--primary);
+}
+
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(rgba(6, 12, 33, 0.7), rgba(6, 12, 33, 0.7)), 
+                url("image.png") center/cover;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.5s ease-out;
+}
+
+.hero h2 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+}
+
+/* CARDS & LAYOUT */
+section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    width: 50%;
+    height: 3px;
+    background: var(--primary);
+    position: absolute;
+    bottom: -10px;
+    left: 25%;
+}
+
+.cards, .teams {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card, .team, .match {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card {
+    padding: 30px;
+    width: 220px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(0, 210, 255, 0.2);
+    border-color: var(--primary);
+}
+
+.team {
+    padding: 0;
+    width: 140px;
+    overflow: hidden;
+}
+
+.team a {
+    display: block;
+    padding: 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    height: 100%;
+    width: 100%;
+}
+
+.team:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 210, 255, 0.2);
+    border-color: var(--primary);
+}
+
+/* MATCHES */
+.match {
+    margin: 15px 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.match-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.match-link:hover {
+    text-decoration: underline;
+}
+
+.highlight {
+    background: linear-gradient(45deg, #ffcc00, #ff9900);
+    color: black;
+    transform: scale(1.05);
+    border: none;
+}
+
+.highlight .match-link {
+    color: #0033cc;
+}
+
+/* Hover animation for Super 8 match cards */
+.match {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.match:hover {
+    transform: translateY(-6px) scale(1.02);
+    background: rgba(0, 210, 255, 0.15);
+    box-shadow: 0 8px 20px rgba(0, 210, 255, 0.3);
+    border-color: var(--primary);
+}
+
+/* POINTS TABLE */
+table {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th {
+    background: var(--secondary);
+    padding: 15px;
+}
+
+td {
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* MODAL styling */
+.booking {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+}
+
+.booking-content {
+    background: #fff;
+    color: #333;
+    width: 90%;
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 20px;
+    position: relative;
+    animation: slideUp 0.4s ease;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.booking-content input, .booking-content select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.btn-book {
+    width: 100%;
+    padding: 15px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+footer {
+    background: #000;
+    padding: 40px;
+    color: #777;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ICC Men's T20 World Cup 2026</h1>
+    <p>Official Fan Experience</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#teams">Teams</a>
+    <a href="#matches">Matches</a>
+    <a href="#points">Points Table</a>
+    <button onclick="openBooking()" style="color:var(--primary)">Book Tickets</button>
+</nav>
+
+<section id="home" class="hero">
+    <h2>India are the Champions 🏆</h2>
+    <p style="font-size: 1.2rem;">India defeated New Zealand by 96 runs in the Final</p>
+</section>
+
+<section>
+    <h2>Tournament Highlights</h2>
+    <div class="cards">
+
+        <div class="card">
+            <h3 style="color:var(--primary)">Champion</h3>
+            <p style="font-size:1.5rem">India</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color:var(--primary)">Runner Up</h3>
+            <p style="font-size:1.5rem">New Zealand</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color:var(--primary)">Final Score</h3>
+            <p>India 255/5<br>NZ 159</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color:var(--primary)">Highest Run Scorer</h3>
+            <p>Sahibzada Farhan</p>
+            <small>383 Runs</small>
+        </div>
+
+        <div class="card">
+            <h3 style="color:var(--primary)">Highest Wicket Taker</h3>
+            <p>Jasprit Bumrah</p>
+            <small>14 Wickets</small>
+        </div>
+
+        <div class="card">
+            <h3 style="color:var(--primary)">Player of the Tournament</h3>
+            <p>Sanju Samson</p>
+            <small>321 Runs</small>
+        </div>
+
+    </div>
+</section>
+
+<section id="teams">
+    <h2>Participating Teams</h2>
+    <div class="teams">
+        <div class="team"><a href="https://www.bcci.tv" target="_blank">India</a></div>
+        <div class="team"><a href="https://www.nzc.nz" target="_blank">New Zealand</a></div>
+        <div class="team"><a href="https://www.ecb.co.uk" target="_blank">England</a></div>
+        <div class="team"><a href="https://www.pcb.com.pk" target="_blank">Pakistan</a></div>
+        <div class="team"><a href="https://srilankacricket.lk" target="_blank">Sri Lanka</a></div>
+        <div class="team"><a href="https://cricket.co.za" target="_blank">South Africa</a></div>
+        <div class="team"><a href="https://www.windiescricket.com" target="_blank">West Indies</a></div>
+        <div class="team"><a href="https://www.zimcricket.org" target="_blank">Zimbabwe</a></div>
+    </div>
+</section>
+
+<section id="matches">
+    <h2>Super 8 Results</h2>
+    <div class="matches">
+        <div class="match">
+            <span>England beat Sri Lanka by 51 runs</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139373/eng-vs-sl-42nd-match-super-8-group-2-y1-v-y4-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>South Africa beat India by 76 runs</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139381/ind-vs-rsa-43rd-match-super-8-group-1-x1-v-x4-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>West Indies beat Zimbabwe by 107 runs</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139382/zim-vs-wi-44th-match-super-8-group-1-x2-v-x3-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>England beat Pakistan by 2 wickets</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139393/eng-vs-pak-45th-match-super-8-group-2-y1-v-y3-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>New Zealand beat Sri Lanka by 61 runs</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139404/nz-vs-sl-46th-match-super-8-group-2-y2-v-y4-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>South Africa beat West Indies by 9 wickets</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139415/wi-vs-rsa-47th-match-super-8-group-1-x3-v-x4-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>India beat Zimbabwe by 72 runs</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>England beat New Zealand by 4 wickets</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139437/eng-vs-nz-49th-match-super-8-group-2-y1-v-y2-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>Pakistan beat Sri Lanka by 5 runs</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>South Africa beat Zimbabwe by 5 wickets</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139450/zim-vs-rsa-51st-match-super-8-group-1-x2-v-x4-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+        <div class="match">
+            <span>India beat West Indies by 5 wickets</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139461/ind-vs-wi-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Scorecard →</a>
+        </div>
+
+        <h2 style="margin-top:50px">Knockout Stage</h2>
+        <div class="match">
+            <strong>Semi Final 1</strong>
+            South Africa 169/8 vs New Zealand 173/1<br>
+            <span style="color:var(--primary)">New Zealand won by 9 wickets</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Semi Final 1 Scorecard →</a>
+        </div>
+        <div class="match">
+            <strong>Semi Final 2</strong>
+            India 253/7 vs England 246/7<br>
+            <span style="color:var(--primary)">India won by 7 runs</span>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Semi Final 2 Scorecard →</a>
+        </div>
+        <div class="match highlight">
+            <strong>The Grand Final</strong>
+            India 255/5 vs New Zealand 159<br>
+            <strong>India won by 96 runs</strong>
+            <a href="https://www.cricbuzz.com/live-cricket-scores/139489/ind-vs-nz-final-icc-mens-t20-world-cup-2026" target="_blank" class="match-link">View Final Scorecard →</a>
+        </div>
+    </div>
+</section>
+
+<section id="points">
+    <h2>Points Table</h2>
+    <h3>Group 1</h3>
+    <table>
+        <tr><th>Team</th><th>M</th><th>W</th><th>Pts</th></tr>
+        <tr><td>South Africa</td><td>3</td><td>3</td><td>6</td></tr>
+        <tr><td>India</td><td>3</td><td>2</td><td>4</td></tr>
+        <tr><td>West Indies</td><td>3</td><td>1</td><td>2</td></tr>
+        <tr><td>Zimbabwe</td><td>3</td><td>0</td><td>0</td></tr>
+    </table>
+
+    <h3 style="margin-top:40px">Group 2</h3>
+    <table>
+        <tr><th>Team</th><th>M</th><th>W</th><th>Pts</th></tr>
+        <tr><td>England</td><td>3</td><td>3</td><td>6</td></tr>
+        <tr><td>New Zealand</td><td>3</td><td>1</td><td>3</td></tr>
+        <tr><td>Pakistan</td><td>3</td><td>1</td><td>2</td></tr>
+        <tr><td>Sri Lanka</td><td>3</td><td>0</td><td>0</td></tr>
+    </table>
+</section>
+
+<div id="booking" class="booking">
+    <div class="booking-content">
+        <h2 style="color:#111; margin-top:0">Book Tickets</h2>
+        <input id="name" placeholder="Full Name">
+        <select id="match">
+            <optgroup label="Super 8 Matches">
+                <option>England vs Sri Lanka</option>
+                <option>South Africa vs India</option>
+                <option>West Indies vs Zimbabwe</option>
+                <option>England vs Pakistan</option>
+                <option>New Zealand vs Sri Lanka</option>
+                <option>South Africa vs West Indies</option>
+                <option>India vs Zimbabwe</option>
+                <option>England vs New Zealand</option>
+                <option>Pakistan vs Sri Lanka</option>
+                <option>South Africa vs Zimbabwe</option>
+                <option>India vs West Indies</option>
+            </optgroup>
+            <optgroup label="Knockouts">
+                <option>Semi Final 1</option>
+                <option>Semi Final 2</option>
+                <option>The Grand Final</option>
+            </optgroup>
+        </select>
+        <input id="tickets" type="number" placeholder="Number of Tickets" min="1">
+        <button class="btn-book" onclick="bookTicket()">Confirm Booking</button>
+        <button onclick="closeBooking()" style="width:100%; background:none; border:none; margin-top:10px; cursor:pointer; color:#777">Cancel</button>
+        <p id="msg" style="color: green; font-weight: bold; margin-top: 15px;"></p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 T20 World Cup Fan Website | Celebrating the Spirit of Cricket</p>
+</footer>
+
+<script>
+function openBooking(){ document.getElementById("booking").style.display="block"; }
+function closeBooking(){ document.getElementById("booking").style.display="none"; }
+function bookTicket(){
+    let name=document.getElementById("name").value;
+    let match=document.getElementById("match").value;
+    let tickets=document.getElementById("tickets").value;
+    if(name && tickets && tickets > 0) {
+        document.getElementById("msg").innerHTML= "Success! "+name+", "+tickets+" tickets confirmed for "+match;
+    } else {
+        alert("Please fill in all details correctly");
+    }
+}
+</script>
+
+</body>
+</html>
